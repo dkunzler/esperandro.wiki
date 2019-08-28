@@ -1,0 +1,10 @@
+# Migrate from version 2.x.x to 3.0.x
+
+* Change the processor dependency from `de.devland.esperandro:esperandro` to `de.devland.esperandro:esperandro-preference-gen`
+* If you used the feature of generated Key constants add the dependency `annotationProcessor 'de.devland.esperandro:esperandro-keys-gen:<version>'`
+* If you used the feature of generated string values (aka you used `@GenerateStringResources`) add the dependency `annotationProcessor 'de.devland.esperandro:esperandro-resources-gen:<version>'
+* `@GenerateStringResources` moved from package experimental to main annotation package
+* `@Cached` moved from package experimental to main annotation package
+* Define which version of `LruCache` you want to use for caching. There are options for the one from the framework, the one from the support library and the one from the androidx namespace in the annotation.
+* Remove the interface `UnsafeActions` from your Preference interface definitions. The methods of this interface were incorporated into the `SharedPreferenceActions` interface.
+* `ofClass` default was removed. Use `ofStatement` instead. The replacement for `@Default(ofClass = YourClass.class)` looks like `@Default(ofStatement = "new com.example.YourClass()")`)
