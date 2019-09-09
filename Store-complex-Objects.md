@@ -1,4 +1,3 @@
-# Store Object Types
 
 Esperandro allow the developer to not only store the basic preference types (int, long, float, String, Set<String>) but Objects of arbitrary type. The only condition is that the type must be serializable in a way.
 
