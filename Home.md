@@ -5,6 +5,7 @@ Welcome to esperandro.
 * [[Store complex Objects]]
 
 Advanced topics:
+* [[ProGuard]]
 * [[Caching]]
 * [[Additional Interface Actions]]
 * [[Resource Value Generation]]
