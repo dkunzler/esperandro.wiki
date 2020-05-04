@@ -10,6 +10,7 @@ If you use ProGuard for obfuscation there is some configuration necessary to mak
 
 # Ensure the generated class is not optimized away, since it is only referenced through reflection
 -keep public class **.*$$Impl { *; }
+-keep public class **.*$$Impl$* { *; }
 
 # jackson
 -dontwarn com.fasterxml.jackson.databind.**
