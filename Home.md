@@ -10,4 +10,4 @@ Advanced topics:
 * [[Additional Interface Actions]]
 * [[Resource Value Generation]]
 * [[Key Constants Generation]]
-* [[Version Migration]]
+* [[Migration Guide]]
