@@ -21,8 +21,8 @@ If this annotation is present on the getter the defined value will be returned w
     @SharedPreferences
     interface MyPreferences {
         @Default(ofString = "Hello World")
-        String myPreference();
-        void myPreference(String myPreference);
+        String getMyPreference();
+        void setMyPreference(String myPreference);
     }
 
 ## Complex defaults
@@ -32,8 +32,8 @@ Since annotations have the restriction to only allow final static values there i
     @SharedPreferences
     interface MyPreferences {
         @Default(ofStatement = "de.devland.esperandro.Example.calculateDefaultValue()")
-        String myPreference();
-        void myPreference(String myPreference);
+        String getMyPreference();
+        void setMyPreference(String myPreference);
     }
 
 The above example would call the method `calculateDefaultValue` of the class `Example` to determine which default value will be used when retrieving this preference.
@@ -42,17 +42,17 @@ The above example would call the method `calculateDefaultValue` of the class `Ex
 
 In some cases a non-static default is desired. For example if the default value is dependent of the current state of the App. For this case there is the possibility to define a method with an explicit default parameter that will be used.
 
-The name of the method must be suffixed with `$Default` and the getter method needs to have one parameter which represents the desired default.
+The name of the method is the same as for the normal getter. The method needs to have one parameter which represents the desired default.
 
     @SharedPreferences
     interface MyPreferences {
-        String myPreference$Default(String defaultValue);
-        void myPreference(String myPreference);
+        String getMyPreference(String defaultValue);
+        void setMyPreference(String myPreference);
     }
 
 The above example shows the definition of such a method. A call to this method could look like:
 
     MyPreferences instance = Esperandro.getPreferences(MyPreferences.class, context)
-    String value = instance.myPreference$Default(editText.getText());
+    String value = instance.getMyPreference(editText.getText());
 
 In this example the required default is dependent of the value in an `EditText`.
