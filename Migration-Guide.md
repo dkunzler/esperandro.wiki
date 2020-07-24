@@ -12,4 +12,6 @@
 * `@Cached` moved from package experimental to main annotation package
 * Define which version of `LruCache` you want to use for caching. There are options for the one from the framework, the one from the support library and the one from the androidx namespace in the annotation.
 * Remove the interface `UnsafeActions` from your Preference interface definitions. The methods of this interface were incorporated into the `SharedPreferenceActions` interface.
+* change calls to `clear` to `clearAll`
+* change calls to `clearDefined` to `clearPreferences`
 * `ofClass` default was removed. Use `ofStatement` instead. The replacement for `@Default(ofClass = YourClass.class)` looks like `@Default(ofStatement = "new com.example.YourClass()")`)
