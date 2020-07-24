@@ -1,6 +1,6 @@
 # Migrate from version 3.x.x to 4.0.x
 * Method naming has changed. The accessors for preferences now use get/set Syntax. 
-* Either adopt the new naming scheme and change methods to `setPreferanceName`/`getPreferenceName`
+* Either adopt the new naming scheme and change methods to `setPreferenceName`/`getPreferenceName`
 * Alternatively annotate your existing methods with `Get("preferenceName")` or respectively `Put("preferenceName")`
 
 # Migrate from version 2.x.x to 3.0.x
